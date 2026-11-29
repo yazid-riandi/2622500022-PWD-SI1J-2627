@@ -330,7 +330,7 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
                             <p><strong>Pesan:</strong> <?= nl2br(bersihkan($data["pesan"])); ?></p>
                         </section>
                     <?php endforeach; ?>
-                <?php else: ?>
+                <?php else; ?>
                     <p>Belum ada data kontak yang tersimpan.</p>
                 <?php endif; ?>
             </article>
