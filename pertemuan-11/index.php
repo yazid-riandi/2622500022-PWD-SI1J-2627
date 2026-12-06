@@ -3,7 +3,7 @@ require_once("fungsi.php"); #Penggunaan require_once() memastikan berkas tersebu
 require_once("koneksi.php"); # P11
 
 // P11: Mengambil data kontak dari basis data menggunakan operasi READ.
-$sql = "SELECT * FROM tbl_kontak_nim";
+$sql = "SELECT * FROM tbl_kontak_2622500022";
 $hasil = mysqli_query($koneksi, $sql);
 
 // P11: Memeriksa keberhasilan kueri SELECT.
@@ -314,7 +314,7 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
 
                 <article id="hasilKontak" class="submission-result" aria-live="polite">
                     <h3>Data Formulir yang Dikirim</h3>
-                    <?php foreach ($labelMap as $key => $label): ?>
+                    <?php if (count($dataKontak) > 0): ?>
                         <!-- Perulangan foreach untuk menampilkan data kontak. -->
                         <?php foreach ($dataKontak as $data): ?>
                             <section>
@@ -330,7 +330,7 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
                             <p><strong>Pesan:</strong> <?= nl2br(bersihkan($data["pesan"])); ?></p>
                         </section>
                     <?php endforeach; ?>
-                <?php else; ?>
+                <?php else: ?>
                     <p>Belum ada data kontak yang tersimpan.</p>
                 <?php endif; ?>
             </article>
