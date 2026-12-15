@@ -246,7 +246,7 @@ $oldInput = $_SESSION["old_input"] ?? [];
 // Menghapus data sementara agar hanya ditampilkan satu kali.
 unset($_SESSION["form_errors"]);
 unset($_SESSION["status_validasi"]);
-unset($_SESSION["old_input"])
+unset($_SESSION["old_input"]);
 
 // P13: Menentukan mode formulir dan status record.
 $modeEdit = isset($_GET["id"]);
