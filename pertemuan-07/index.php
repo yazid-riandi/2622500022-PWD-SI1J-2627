@@ -168,8 +168,7 @@ $pesan = $_SESSION['pesan'] ?? '';
             type="button"
             aria-label="Buka navigasi"
             aria-controls="navMenu"
-            aria-expanded="fal"
-         >
+            aria-expanded="false">
             &#9776;
         </button>
     </div>

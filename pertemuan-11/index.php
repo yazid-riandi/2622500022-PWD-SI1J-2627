@@ -8,13 +8,13 @@ $hasil = mysqli_query($koneksi, $sql);
 
 // P11: Memeriksa keberhasilan kueri SELECT.
 if (!$hasil) {
-die("Kueri SELECT gagal dijalankan.");
+    die("Kueri SELECT gagal dijalankan.");
 }
 
 // P11: Mengambil hasil kueri sebagai larik asosiatif.
 $dataKontak = [];
 while ($baris = mysqli_fetch_assoc($hasil)) {
-$dataKontak[] = $baris;
+    $dataKontak[] = $baris;
 }
 
 // P11: Pengujian sementara hasil pengambilan data.
@@ -55,7 +55,6 @@ header("Location: index.php#contact");
 exit;
 }
 
-
 // P6: PHP dasar dan pemrograman sisi peladen
 // Bagian 1: Variabel dan konstanta
 $nim = "2622500022";
@@ -78,11 +77,11 @@ $statusSemester = ($semesterValid && $statusAktif) ? "Sesuai rentang" : "Perlu d
 
 // Bagian 3: Percabangan if-elseif-else
 if ($semester < 3) {
-$keteranganSemester = "Semester awal";
+    $keteranganSemester = "Semester awal";
 } elseif ($semester <= 6) {
-$keteranganSemester = "Semester menengah";
+    $keteranganSemester = "Semester menengah";
 } else {
-$keteranganSemester = "Semester akhir";
+    $keteranganSemester = "Semester akhir";
 }
 
 $namaProdi = ($programStudi == "SI") ? "Sistem Informasi" : (($programStudi == "TI") ? "Teknik 
@@ -124,8 +123,7 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
             type="button"
             aria-label="Buka navigasi"
             aria-controls="navMenu"
-            aria-expanded="fal"
-         >
+            aria-expanded="false">
             &#9776;
         </button>
     </div>
@@ -142,7 +140,7 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
     <main>
         <section id="home">
             <h2>Selamat Datang</h2>
-            <p>Halo, saya <strong><?php echo $namaMahasiswa; ?></strong>. Saya sedang mempelajari matakuliah <strong><?php print NAMA_MATA_KULIAH; ?></strong> pada tahun akademik <?php echo $tahunAkademik; ?>.</p>
+            <p>Halo, saya <?= tebal($namaMahasiswa); ?>. Saya sedang mempelajari matakuliah <strong><?=bersihkan(NAMA_MATA_KULIAH); ?></strong> pada tahun akademik <?= bersihkan($tahunAkademik); ?>.
 
             <img src="img/foto-profil.jpg" width="200" height="250" alt="Foto Profil Nama Mahasiswa">
         </section>
@@ -151,15 +149,14 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
             <h2>Tentang Saya</h2>
             <article>
                 <h3>Profil Singkat</h3>
-                <p>Program Studi: <?php echo $namaProdi . " (" . $programStudi . ")"; ?></p>
-                <p>Fokus program studi: <?php echo $fokusProgramStudi; ?></p>
-                <p>Pemeriksaan rentang semester: <?php echo $statusSemester; ?></p>
-                <p>Sisa semester hingga batas: <?php echo $sisaSemester; ?></p>
-                <p>Semester: <?php echo $semester . " (" . $keteranganSemester . ")"; ?></p>
-                <p>Status mahasiswa: <?php echo $statusAktif ? "Aktif" : "Tidak aktif"; ?></p>
-                <p>IPK: <?php echo number_format($ipk, 2, ',', '.'); ?></p>
-                <p>Catatan tambahan: <?php echo $catatanTambahan === null ? "Belum ada" : $catatanTambahan; ?></p>
-                <p>Saya mahasiswa Program Studi Sistem Informasi.</p>
+                <p>Program Studi: <?= bersihkan($namaProdi . " (" . $programStudi . ")"); ?></p>
+                <p>Fokus program studi: <?= bersihkan($fokusProgramStudi); ?></p>
+                <p>Status mahasiswa: <?= $statusAktif ? "Aktif" : "Tidak aktif"; ?></p>
+                <p>Semester: <?= bersihkan($semester . " (" . $keteranganSemester . ")"); ?></p>
+                <p>Sisa semester hingga batas: <?= bersihkan($sisaSemester); ?></p>
+                <p>Pemeriksaan rentang semester: <?= bersihkan($statusSemester); ?></p>
+                <p>IPK: <?= number_format($ipk, 2, ',', '.'); ?></p>
+                <p>Catatan tambahan: <?= $catatanTambahan === null ? "Belum ada" : bersihkan($catatanTambahan); ?></p>
 
                 <h3>Target Belajar</h3>
                 <ol>
@@ -338,7 +335,7 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
     </main>
 
     <footer>
-        <p>&copy; <?= date("Y") ?> <?php echo $namaMahasiswa; ?> [<?= $nim ?>]</p>
+        <p>&copy; <?= date("Y"); ?> <?= bersihkan($namaMahasiswa); ?> [<?= bersihkan($nim); ?>]</p>
     </footer>
     <script src="script.js"></script>
 </body>
