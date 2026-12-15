@@ -15,17 +15,21 @@ if (isset($_GET["id"])) {
     $idInput = is_string($_GET["id"]) ? trim($_GET["id"]) : "";
     // Memvalidasi ID sebagai bilangan bulat positif.
     $idValid = filter_var(
-    $idInput,
-    FILTER_VALIDATE_INT,
-    ["options" => ["min_range" => 1]]
+        $idInput,
+        FILTER_VALIDATE_INT,
+        ["options" => ["min_range" => 1]]
 );
+}
 
-    if ($idValid === false) {
-        $pesanEdit = "ID data tidak valid.";
-    } else {
-        // Proses pengambilan satu record berdasarkan ID
+if ($idValid === false) {
+    $pesanEdit = "ID data tidak valid.";
+} else {
+    // P13: Mengambil satu record berdasarkan ID.
+    $sqlEdit = "SELECT * FROM tbl_kontak_2622500022 WHERE id = ?";
 }
-}
+
+$stmtEdit = mysqli_prepare($koneksi, $sqlEdit);
+
 // P11: Memeriksa keberhasilan kueri SELECT.
 if (!$hasil) {
 die("Kueri SELECT gagal dijalankan.");
@@ -153,6 +157,11 @@ $sqlInsert = "INSERT INTO tbl_kontak_2622500022
 VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 
 $stmt = mysqli_prepare($koneksi, $sqlInsert);
+if (!$stmtEdit) {
+$pesanEdit = "Kueri pengambilan data gagal disiapkan.";
+} else {
+// Pengikatan parameter dan eksekusi statement.
+}
 
 if ($stmt) {
 // Mengikat nilai ke parameter kueri.
